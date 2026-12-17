@@ -1,11 +1,26 @@
 <mat-card appearance="outlined" class="recipe-card">
-  <img mat-card-image class="recipe-image" [src]="recipe.image" [alt]="recipe.title" (error)="onImageError($event)" />
+  <img mat-card-image appImageFallback class="recipe-image" [src]="recipe.image" [alt]="recipe.title" />
   <mat-card-content>
     <h3 class="recipe-title">{{ recipe.title }}</h3>
+    @if (authorName) {
+      <p class="author">by <a [routerLink]="['/profile', recipe.userId]">{{ authorName }}</a></p>
+    }
     <p class="meta">
       <span class="badge">{{ recipe.category }}</span>
-      <span>{{ recipe.cookingTime }} min</span>
+      <span class="badge cuisine">{{ recipe.cuisine }}</span>
+      <span>⏱ {{ recipe.cookingTime | cookingTime }}</span>
     </p>
+    @if (stats) {
+      <p class="meta stats">
+        @if (stats.reviews > 0) {
+          <span class="stars" [title]="(stats.rating | number: '1.1-1') + ' out of 5'">{{ stats.rating | stars }}</span>
+          <span>({{ stats.reviews }})</span>
+        } @else {
+          <span class="hint">No reviews yet</span>
+        }
+        <span class="likes">♥ {{ stats.likes }}</span>
+      </p>
+    }
   </mat-card-content>
   <mat-card-actions>
     <a mat-stroked-button [routerLink]="['/recipes', recipe.id]">View Details</a>

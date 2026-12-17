@@ -17,8 +17,14 @@
 
 .planner-table {
   width: 100%;
+  min-width: 540px;
+  table-layout: fixed; /* all meal columns get the same width */
   border-collapse: collapse;
   background: var(--mat-sys-surface-container-lowest);
+}
+
+.planner-table thead th:first-child {
+  width: 100px;
 }
 
 .planner-table th,
@@ -49,5 +55,15 @@
 }
 
 .empty {
+  border: 1px dashed var(--mat-sys-outline-variant);
+  background: none;
+  border-radius: 6px;
+  width: 100%;
+  cursor: pointer;
   color: var(--mat-sys-outline);
+}
+
+.empty:hover {
+  border-color: var(--mat-sys-primary);
+  color: var(--mat-sys-primary);
 }

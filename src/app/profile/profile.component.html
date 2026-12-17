@@ -1,0 +1,90 @@
+@if (loading) {
+  <p>Loading profile...</p>
+} @else if (!user) {
+  <p class="error">{{ errorMessage }}</p>
+} @else {
+  <mat-card appearance="outlined" class="profile-header">
+    <mat-card-content class="header-content">
+      <div class="avatar">{{ user.username | slice: 0 : 1 | uppercase }}</div>
+      <div class="info">
+        <h1>{{ user.username }}</h1>
+        @if (isMe) {
+          <p class="hint">{{ user.email }} (only you can see this)</p>
+        }
+        <div class="counts">
+          <span><strong>{{ recipes.length }}</strong> recipes</span>
+          <span><strong>{{ followers.length }}</strong> followers</span>
+          <span><strong>{{ following.length }}</strong> following</span>
+        </div>
+      </div>
+      @if (auth.isLoggedIn() && !isMe) {
+        @if (myFollow) {
+          <button mat-stroked-button type="button" (click)="toggleFollow()">Unfollow</button>
+        } @else {
+          <button mat-flat-button type="button" (click)="toggleFollow()">Follow</button>
+        }
+      }
+      @if (!auth.isLoggedIn()) {
+        <a mat-stroked-button routerLink="/login" [queryParams]="{ returnUrl: '/profile/' + user.id }">Log in to follow</a>
+      }
+      @if (isMe) {
+        <a mat-flat-button routerLink="/recipes/new">+ Post a Recipe</a>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <h2>{{ isMe ? 'My recipes' : 'Recipes by ' + user.username }}</h2>
+  <div class="card-grid">
+    @for (recipe of recipes; track recipe.id) {
+      <app-recipe-card [recipe]="recipe">
+        @if (isMe) {
+          <button mat-button type="button" (click)="editRecipe(recipe)">Edit</button>
+          <button mat-button type="button" class="delete" (click)="deleteRecipe(recipe)">Delete</button>
+        }
+      </app-recipe-card>
+    } @empty {
+      <p class="hint">No recipes posted yet.</p>
+    }
+  </div>
+
+  <div class="people">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <h2>Followers ({{ followers.length }})</h2>
+        <ul class="people-list">
+          @for (follow of followers; track follow.id) {
+            <li><a [routerLink]="['/profile', follow.followerId]">{{ userName(follow.followerId) }}</a></li>
+          } @empty {
+            <li class="hint">No followers yet.</li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <h2>Following ({{ following.length }})</h2>
+        <ul class="people-list">
+          @for (follow of following; track follow.id) {
+            <li><a [routerLink]="['/profile', follow.followingId]">{{ userName(follow.followingId) }}</a></li>
+          } @empty {
+            <li class="hint">Not following anyone yet.</li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <mat-card appearance="outlined" class="discover">
+    <mat-card-content>
+      <h2>Discover cooks</h2>
+      <ul class="people-list inline">
+        @for (person of allUsers; track person.id) {
+          @if (person.id !== user.id) {
+            <li><a [routerLink]="['/profile', person.id]">{{ person.username }}</a></li>
+          }
+        }
+      </ul>
+    </mat-card-content>
+  </mat-card>
+}

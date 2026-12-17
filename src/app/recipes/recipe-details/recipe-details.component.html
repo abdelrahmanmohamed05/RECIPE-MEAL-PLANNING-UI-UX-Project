@@ -6,25 +6,35 @@
   <p class="error">{{ errorMessage }}</p>
 } @else {
   <div class="details-top">
-    <img class="details-image" [src]="recipe.image" [alt]="recipe.title" (error)="onImageError($event)" />
+    <img class="details-image" appImageFallback [src]="recipe.image" [alt]="recipe.title" />
 
-    <div>
+    <div class="details-info">
       <h1>{{ recipe.title }}</h1>
+      @if (author) {
+        <p class="author">Posted by <a [routerLink]="['/profile', author.id]">{{ author.username }}</a></p>
+      }
       <p class="meta">
         <span class="badge">{{ recipe.category }}</span>
-        <span>Cooking time: {{ recipe.cookingTime }} min</span>
+        <span class="badge cuisine">{{ recipe.cuisine }}</span>
+        <span>⏱ {{ recipe.cookingTime | cookingTime }}</span>
+        <span class="likes">♥ {{ likes.length }} {{ likes.length === 1 ? 'like' : 'likes' }}</span>
       </p>
 
       @if (auth.isLoggedIn()) {
         <div class="actions">
-          <button mat-stroked-button type="button" (click)="toggleFavorite()">
-            {{ favorite ? '★ Remove from Favorites' : '☆ Add to Favorites' }}
+          <button mat-stroked-button type="button" (click)="toggleLike()">
+            {{ myLike ? '♥ Liked' : '♡ Like' }}
           </button>
-          <a mat-stroked-button [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
-          <button mat-flat-button type="button" class="danger-button" (click)="deleteRecipe()">Delete</button>
+          <button mat-stroked-button type="button" (click)="toggleFavorite()">
+            {{ favorite ? '★ Saved to Favorites' : '☆ Save to Favorites' }}
+          </button>
+          @if (isOwner) {
+            <a mat-stroked-button [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
+            <button mat-flat-button type="button" class="danger-button" (click)="deleteRecipe()">Delete</button>
+          }
         </div>
       } @else {
-        <p class="hint"><a routerLink="/login">Log in</a> to add this recipe to favorites or edit it.</p>
+        <p class="hint"><a routerLink="/login">Log in</a> to like, save, review or comment on this recipe.</p>
       }
 
       @if (errorMessage) {
@@ -39,15 +49,24 @@
         <h2>Ingredients</h2>
         <ul>
           @for (ingredient of recipe.ingredients; track $index) {
-            <li>{{ ingredient }}</li>
+            <li>{{ ingredient.name }}</li>
           }
         </ul>
+
+        <h2>Nutrition Facts</h2>
+        <p class="hint">Per serving</p>
+        <table class="nutrition">
+          <tr><th>Calories</th><td>{{ recipe.nutrition.calories | number }} kcal</td></tr>
+          <tr><th>Protein</th><td>{{ recipe.nutrition.protein | number: '1.0-1' }} g</td></tr>
+          <tr><th>Carbohydrates</th><td>{{ recipe.nutrition.carbs | number: '1.0-1' }} g</td></tr>
+          <tr><th>Fat</th><td>{{ recipe.nutrition.fat | number: '1.0-1' }} g</td></tr>
+        </table>
       </mat-card-content>
     </mat-card>
 
     <mat-card appearance="outlined">
       <mat-card-content>
-        <h2>Preparation Steps</h2>
+        <h2>Cooking Steps</h2>
         <ol>
           @for (step of recipe.steps; track $index) {
             <li>{{ step }}</li>
@@ -56,4 +75,7 @@
       </mat-card-content>
     </mat-card>
   </div>
+
+  <app-recipe-reviews [recipeId]="recipe.id!" [ownerId]="recipe.userId" />
+  <app-recipe-comments [recipeId]="recipe.id!" />
 }

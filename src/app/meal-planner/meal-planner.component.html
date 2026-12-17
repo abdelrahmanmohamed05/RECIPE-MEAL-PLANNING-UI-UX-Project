@@ -1,14 +1,17 @@
-<h1>Weekly Meal Planner</h1>
+<div class="page-header">
+  <h1>Weekly Meal Planner</h1>
+  <a mat-stroked-button routerLink="/shopping-list">Go to shopping list &rarr;</a>
+</div>
 
 @if (loading) {
   <p>Loading planner...</p>
 } @else {
   <mat-card appearance="outlined">
     <mat-card-content>
-      <div class="planner-form">
+      <form class="planner-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
         <mat-form-field>
           <mat-label>Day</mat-label>
-          <mat-select [(ngModel)]="selectedDay">
+          <mat-select formControlName="day">
             @for (day of days; track day) {
               <mat-option [value]="day">{{ day }}</mat-option>
             }
@@ -17,7 +20,7 @@
 
         <mat-form-field>
           <mat-label>Meal</mat-label>
-          <mat-select [(ngModel)]="selectedMeal">
+          <mat-select formControlName="meal">
             @for (meal of meals; track meal) {
               <mat-option [value]="meal">{{ meal }}</mat-option>
             }
@@ -26,15 +29,16 @@
 
         <mat-form-field class="recipe-select">
           <mat-label>Recipe</mat-label>
-          <mat-select [(ngModel)]="selectedRecipeId">
+          <mat-select formControlName="recipeId">
             @for (recipe of recipes; track recipe.id) {
-              <mat-option [value]="recipe.id">{{ recipe.title }}</mat-option>
+              <mat-option [value]="recipe.id">{{ recipe.title }} ({{ recipe.cookingTime | cookingTime }})</mat-option>
             }
           </mat-select>
+          <mat-error>Please choose a recipe</mat-error>
         </mat-form-field>
 
-        <button mat-flat-button type="button" (click)="save()">Save</button>
-      </div>
+        <button mat-flat-button type="submit">Save</button>
+      </form>
 
       @if (message) {
         <p class="success">{{ message }}</p>
@@ -67,7 +71,7 @@
                     <button type="button" class="remove" title="Remove" (click)="remove(plan)">&times;</button>
                   </div>
                 } @else {
-                  <span class="empty">-</span>
+                  <button type="button" class="empty" title="Plan this meal" (click)="pick(day, meal)">+</button>
                 }
               </td>
             }

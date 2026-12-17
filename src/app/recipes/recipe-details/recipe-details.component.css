@@ -13,10 +13,29 @@
   border-radius: 12px;
 }
 
+.details-info {
+  flex: 1;
+  min-width: 260px;
+}
+
+.details-info h1 {
+  margin-bottom: 4px;
+}
+
+.author {
+  margin: 0 0 12px;
+  color: var(--mat-sys-on-surface-variant);
+}
+
 .meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
   align-items: center;
+}
+
+.likes {
+  color: #c62828;
 }
 
 .actions {
@@ -30,10 +49,27 @@
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 16px;
+  margin-bottom: 24px;
 }
 
 li {
   margin-bottom: 6px;
+}
+
+.nutrition {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.nutrition th,
+.nutrition td {
+  text-align: left;
+  padding: 6px 4px;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+}
+
+.nutrition td {
+  text-align: right;
 }
 
 @media (max-width: 700px) {

@@ -1,0 +1,18 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.text-field {
+  flex: 1;
+}
+
+.delete {
+  margin-left: auto;
+  color: #c62828;
+}

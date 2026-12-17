@@ -1,0 +1,35 @@
+.section {
+  margin-bottom: 24px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.big {
+  font-size: 22px;
+}
+
+.review-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  align-items: flex-start;
+}
+
+.rating-field {
+  width: 200px;
+}
+
+.text-field {
+  flex: 1;
+  min-width: 240px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}

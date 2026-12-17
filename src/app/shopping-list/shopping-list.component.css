@@ -1,15 +1,30 @@
 .shopping-card {
-  max-width: 600px;
+  max-width: 760px;
 }
 
 .add-form {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 0 12px;
   align-items: baseline;
 }
 
 .item-field {
   flex: 1;
+  min-width: 200px;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.group-title {
+  margin: 16px 0 4px;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--mat-sys-primary);
 }
 
 .item-list {
@@ -23,7 +38,7 @@
   justify-content: space-between;
   align-items: center;
   border-bottom: 1px solid var(--mat-sys-outline-variant);
-  padding: 4px 0;
+  padding: 2px 0;
 }
 
 .purchased {

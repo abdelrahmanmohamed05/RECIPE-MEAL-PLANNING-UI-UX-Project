@@ -5,23 +5,38 @@
       "username": "demo",
       "email": "demo@example.com",
       "password": "demo123"
+    },
+    {
+      "id": 2,
+      "username": "chef_sara",
+      "email": "sara@example.com",
+      "password": "sara123"
+    },
+    {
+      "id": 3,
+      "username": "omar_cooks",
+      "email": "omar@example.com",
+      "password": "omar123"
     }
   ],
   "recipes": [
     {
       "id": 1,
+      "userId": 2,
       "title": "Fluffy Pancakes",
       "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600",
       "category": "Breakfast",
+      "cuisine": "American",
       "cookingTime": 20,
+      "nutrition": { "calories": 350, "protein": 9, "carbs": 52, "fat": 11 },
       "ingredients": [
-        "1 cup flour",
-        "1 cup milk",
-        "1 egg",
-        "2 tbsp sugar",
-        "2 tsp baking powder",
-        "1 pinch salt",
-        "2 tbsp melted butter"
+        { "name": "1 cup flour", "category": "Bakery & Grains" },
+        { "name": "1 cup milk", "category": "Dairy & Eggs" },
+        { "name": "1 egg", "category": "Dairy & Eggs" },
+        { "name": "2 tbsp sugar", "category": "Pantry & Spices" },
+        { "name": "2 tsp baking powder", "category": "Pantry & Spices" },
+        { "name": "1 pinch salt", "category": "Pantry & Spices" },
+        { "name": "2 tbsp butter", "category": "Dairy & Eggs" }
       ],
       "steps": [
         "Mix flour, sugar, baking powder and salt in a bowl.",
@@ -34,16 +49,19 @@
     },
     {
       "id": 2,
+      "userId": 1,
       "title": "Avocado Toast with Egg",
       "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600",
       "category": "Breakfast",
+      "cuisine": "American",
       "cookingTime": 10,
+      "nutrition": { "calories": 320, "protein": 14, "carbs": 28, "fat": 18 },
       "ingredients": [
-        "2 slices bread",
-        "1 ripe avocado",
-        "2 eggs",
-        "Salt and pepper",
-        "1 tsp lemon juice"
+        { "name": "2 slices bread", "category": "Bakery & Grains" },
+        { "name": "1 ripe avocado", "category": "Vegetables & Fruits" },
+        { "name": "2 eggs", "category": "Dairy & Eggs" },
+        { "name": "1 lemon", "category": "Vegetables & Fruits" },
+        { "name": "Salt and pepper", "category": "Pantry & Spices" }
       ],
       "steps": [
         "Toast the bread slices.",
@@ -54,42 +72,49 @@
     },
     {
       "id": 3,
+      "userId": 3,
       "title": "Veggie Pizza",
       "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600",
       "category": "Main Dish",
+      "cuisine": "Italian",
       "cookingTime": 35,
+      "nutrition": { "calories": 420, "protein": 18, "carbs": 50, "fat": 16 },
       "ingredients": [
-        "1 pizza dough",
-        "1/2 cup tomato sauce",
-        "200 g mozzarella",
-        "1 bell pepper, sliced",
-        "1/2 red onion, sliced",
-        "Fresh herbs"
+        { "name": "1 pizza dough", "category": "Bakery & Grains" },
+        { "name": "1/2 cup tomato sauce", "category": "Pantry & Spices" },
+        { "name": "200 g mozzarella", "category": "Dairy & Eggs" },
+        { "name": "1 bell pepper", "category": "Vegetables & Fruits" },
+        { "name": "1 red onion", "category": "Vegetables & Fruits" },
+        { "name": "Fresh herbs", "category": "Vegetables & Fruits" }
       ],
       "steps": [
         "Preheat the oven to 250°C.",
         "Roll out the dough on a floured surface.",
         "Spread the tomato sauce and add the mozzarella.",
-        "Add the pepper and onion slices.",
+        "Add the sliced pepper and onion.",
         "Bake for 10-12 minutes until the crust is golden.",
         "Top with fresh herbs and serve."
       ]
     },
     {
       "id": 4,
+      "userId": 3,
       "title": "Grilled Chicken Skewers",
       "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",
       "category": "Main Dish",
+      "cuisine": "Middle Eastern",
       "cookingTime": 40,
+      "nutrition": { "calories": 310, "protein": 38, "carbs": 6, "fat": 14 },
       "ingredients": [
-        "500 g chicken breast, cubed",
-        "2 tbsp olive oil",
-        "2 cloves garlic, minced",
-        "1 tsp paprika",
-        "1 lemon",
-        "Salt and pepper"
+        { "name": "500 g chicken breast", "category": "Meat & Fish" },
+        { "name": "2 tbsp olive oil", "category": "Pantry & Spices" },
+        { "name": "2 cloves garlic", "category": "Vegetables & Fruits" },
+        { "name": "1 tsp paprika", "category": "Pantry & Spices" },
+        { "name": "1 lemon", "category": "Vegetables & Fruits" },
+        { "name": "Salt and pepper", "category": "Pantry & Spices" }
       ],
       "steps": [
+        "Cut the chicken into cubes.",
         "Mix olive oil, garlic, paprika, lemon juice, salt and pepper.",
         "Marinate the chicken for at least 20 minutes.",
         "Thread the chicken onto skewers.",
@@ -98,39 +123,45 @@
     },
     {
       "id": 5,
+      "userId": 2,
       "title": "Penne Bolognese",
       "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600",
       "category": "Main Dish",
+      "cuisine": "Italian",
       "cookingTime": 45,
+      "nutrition": { "calories": 560, "protein": 30, "carbs": 65, "fat": 18 },
       "ingredients": [
-        "300 g penne pasta",
-        "400 g minced beef",
-        "1 onion, chopped",
-        "2 cloves garlic",
-        "400 g canned tomatoes",
-        "Salt, pepper and oregano"
+        { "name": "300 g penne pasta", "category": "Bakery & Grains" },
+        { "name": "400 g minced beef", "category": "Meat & Fish" },
+        { "name": "1 onion", "category": "Vegetables & Fruits" },
+        { "name": "2 cloves garlic", "category": "Vegetables & Fruits" },
+        { "name": "400 g canned tomatoes", "category": "Pantry & Spices" },
+        { "name": "Dried oregano", "category": "Pantry & Spices" }
       ],
       "steps": [
         "Cook the penne in salted boiling water.",
         "Fry the onion and garlic until soft.",
         "Add the minced beef and cook until browned.",
-        "Add the tomatoes and spices and simmer for 20 minutes.",
+        "Add the tomatoes and oregano and simmer for 20 minutes.",
         "Mix the sauce with the penne and serve."
       ]
     },
     {
       "id": 6,
+      "userId": 1,
       "title": "Healthy Veggie Bowl",
       "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
       "category": "Salad",
+      "cuisine": "Mediterranean",
       "cookingTime": 15,
+      "nutrition": { "calories": 380, "protein": 13, "carbs": 40, "fat": 20 },
       "ingredients": [
-        "1 cup cooked chickpeas",
-        "1 avocado",
-        "1 cup cherry tomatoes",
-        "1 cup red cabbage, shredded",
-        "Lettuce leaves",
-        "2 tbsp olive oil and lemon juice"
+        { "name": "1 can chickpeas", "category": "Pantry & Spices" },
+        { "name": "1 ripe avocado", "category": "Vegetables & Fruits" },
+        { "name": "1 cup cherry tomatoes", "category": "Vegetables & Fruits" },
+        { "name": "1/4 red cabbage", "category": "Vegetables & Fruits" },
+        { "name": "1 lettuce", "category": "Vegetables & Fruits" },
+        { "name": "2 tbsp olive oil", "category": "Pantry & Spices" }
       ],
       "steps": [
         "Wash and cut the vegetables.",
@@ -141,18 +172,20 @@
     },
     {
       "id": 7,
+      "userId": 2,
       "title": "Creamy Tomato Soup",
       "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600",
       "category": "Soup",
+      "cuisine": "Mediterranean",
       "cookingTime": 30,
+      "nutrition": { "calories": 180, "protein": 4, "carbs": 20, "fat": 9 },
       "ingredients": [
-        "6 ripe tomatoes",
-        "1 carrot",
-        "1 onion",
-        "2 cloves garlic",
-        "500 ml vegetable stock",
-        "2 tbsp cream",
-        "Salt and pepper"
+        { "name": "6 ripe tomatoes", "category": "Vegetables & Fruits" },
+        { "name": "1 carrot", "category": "Vegetables & Fruits" },
+        { "name": "1 onion", "category": "Vegetables & Fruits" },
+        { "name": "2 cloves garlic", "category": "Vegetables & Fruits" },
+        { "name": "500 ml vegetable stock", "category": "Pantry & Spices" },
+        { "name": "2 tbsp cream", "category": "Dairy & Eggs" }
       ],
       "steps": [
         "Chop the tomatoes, carrot, onion and garlic.",
@@ -164,18 +197,21 @@
     },
     {
       "id": 8,
+      "userId": 3,
       "title": "Chocolate Cake",
       "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
       "category": "Dessert",
+      "cuisine": "American",
       "cookingTime": 60,
+      "nutrition": { "calories": 450, "protein": 6, "carbs": 62, "fat": 21 },
       "ingredients": [
-        "2 cups flour",
-        "1 1/2 cups sugar",
-        "3/4 cup cocoa powder",
-        "2 eggs",
-        "1 cup milk",
-        "1/2 cup oil",
-        "2 tsp baking powder"
+        { "name": "2 cups flour", "category": "Bakery & Grains" },
+        { "name": "1 1/2 cups sugar", "category": "Pantry & Spices" },
+        { "name": "3/4 cup cocoa powder", "category": "Pantry & Spices" },
+        { "name": "2 eggs", "category": "Dairy & Eggs" },
+        { "name": "1 cup milk", "category": "Dairy & Eggs" },
+        { "name": "1/2 cup oil", "category": "Pantry & Spices" },
+        { "name": "2 tsp baking powder", "category": "Pantry & Spices" }
       ],
       "steps": [
         "Preheat the oven to 180°C and grease a cake pan.",
@@ -187,33 +223,75 @@
     }
   ],
   "favorites": [
-    {
-      "id": 1,
-      "userId": 1,
-      "recipeId": 3
-    }
+    { "id": 1, "userId": 1, "recipeId": 3 }
   ],
   "mealPlans": [
-    {
-      "id": 1,
-      "userId": 1,
-      "day": "Monday",
-      "meal": "Breakfast",
-      "recipeId": 1
-    }
+    { "id": 1, "userId": 1, "day": "Monday", "meal": "Breakfast", "recipeId": 1 },
+    { "id": 2, "userId": 1, "day": "Monday", "meal": "Dinner", "recipeId": 5 }
   ],
   "shoppingItems": [
+    { "id": 1, "userId": 1, "name": "Bottled water", "category": "Other", "purchased": false }
+  ],
+  "follows": [
+    { "id": 1, "followerId": 1, "followingId": 2 },
+    { "id": 2, "followerId": 3, "followingId": 2 },
+    { "id": 3, "followerId": 2, "followingId": 1 }
+  ],
+  "likes": [
+    { "id": 1, "userId": 1, "recipeId": 1 },
+    { "id": 2, "userId": 3, "recipeId": 1 },
+    { "id": 3, "userId": 2, "recipeId": 3 },
+    { "id": 4, "userId": 1, "recipeId": 5 },
+    { "id": 5, "userId": 2, "recipeId": 6 }
+  ],
+  "comments": [
     {
       "id": 1,
-      "userId": 1,
-      "name": "Eggs",
-      "purchased": false
+      "userId": 3,
+      "recipeId": 1,
+      "text": "Made these this morning, super fluffy!",
+      "createdAt": "2026-12-10T09:30:00.000Z"
     },
     {
       "id": 2,
+      "userId": 2,
+      "recipeId": 3,
+      "text": "Great idea to add the peppers.",
+      "createdAt": "2026-12-12T18:15:00.000Z"
+    }
+  ],
+  "reviews": [
+    {
+      "id": 1,
       "userId": 1,
-      "name": "Milk",
-      "purchased": true
+      "recipeId": 1,
+      "rating": 5,
+      "text": "Easy and delicious, my kids loved it.",
+      "createdAt": "2026-12-11T08:00:00.000Z"
+    },
+    {
+      "id": 2,
+      "userId": 3,
+      "recipeId": 5,
+      "rating": 4,
+      "text": "Very tasty. I added a bit more garlic.",
+      "createdAt": "2026-12-13T20:45:00.000Z"
+    },
+    {
+      "id": 3,
+      "userId": 2,
+      "recipeId": 4,
+      "rating": 5,
+      "text": "Perfect for a family barbecue.",
+      "createdAt": "2026-12-14T14:10:00.000Z"
+    },
+    {
+      "id": 4,
+      "userId": 1,
+      "recipeId": 3,
+      "rating": 4,
+      "text": "Quick and colorful.",
+      "createdAt": "2026-12-15T19:20:00.000Z"
     }
   ]
 }

@@ -1,0 +1,37 @@
+<mat-card appearance="outlined" class="section">
+  <mat-card-content>
+    <h2>Comments ({{ comments.length }})</h2>
+
+    @if (auth.isLoggedIn()) {
+      <form class="comment-form" [formGroup]="form" (ngSubmit)="add()" novalidate>
+        <mat-form-field class="text-field">
+          <mat-label>Write a comment</mat-label>
+          <input matInput formControlName="text" />
+          @if (form.controls.text.hasError('maxlength')) {
+            <mat-error>Max 300 characters</mat-error>
+          } @else {
+            <mat-error>Comment can't be empty</mat-error>
+          }
+        </mat-form-field>
+        <button mat-flat-button type="submit">Comment</button>
+      </form>
+    }
+
+    <ul class="list">
+      @for (comment of comments; track comment.id) {
+        <li>
+          <div class="list-header">
+            <a [routerLink]="['/profile', comment.userId]">{{ userName(comment.userId) }}</a>
+            <span class="hint">{{ comment.createdAt | date: 'medium' }}</span>
+            @if (comment.userId === auth.userId) {
+              <button mat-button type="button" class="delete" (click)="remove(comment)">Delete</button>
+            }
+          </div>
+          <p>{{ comment.text }}</p>
+        </li>
+      } @empty {
+        <li class="hint">No comments yet. Be the first!</li>
+      }
+    </ul>
+  </mat-card-content>
+</mat-card>

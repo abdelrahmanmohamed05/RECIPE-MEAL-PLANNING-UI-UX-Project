@@ -1,34 +1,65 @@
-<h1>Shopping List</h1>
+<div class="page-header">
+  <h1>Shopping List</h1>
+  <button mat-flat-button type="button" (click)="generateFromMealPlan()" [disabled]="generating || loading">
+    {{ generating ? 'Generating...' : 'Generate from meal plan' }}
+  </button>
+</div>
 
 <mat-card appearance="outlined" class="shopping-card">
   <mat-card-content>
-    <form class="add-form" (ngSubmit)="add()">
+    <form class="add-form" [formGroup]="form" (ngSubmit)="add()" novalidate>
       <mat-form-field class="item-field">
-        <mat-label>New item</mat-label>
-        <input matInput name="newItemName" [(ngModel)]="newItemName" placeholder="e.g. Tomatoes" />
+        <mat-label>Add an item</mat-label>
+        <input matInput formControlName="name" placeholder="e.g. Tomatoes" />
+        <mat-error>Item name is required</mat-error>
       </mat-form-field>
-      <button mat-flat-button type="submit" [disabled]="!newItemName.trim()">Add</button>
+      <mat-form-field>
+        <mat-label>Category</mat-label>
+        <mat-select formControlName="category">
+          @for (category of categories; track category) {
+            <mat-option [value]="category">{{ category }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <button mat-stroked-button type="submit">Add</button>
     </form>
+
+    @if (message) {
+      <p class="success">{{ message }}</p>
+    }
+    @if (errorMessage) {
+      <p class="error">{{ errorMessage }}</p>
+    }
 
     @if (loading) {
       <p>Loading items...</p>
-    } @else if (errorMessage) {
-      <p class="error">{{ errorMessage }}</p>
+    } @else if (loadError) {
+      <p class="error">{{ loadError }}</p>
     } @else {
-      <p class="hint">{{ remainingCount }} of {{ items.length }} items left to buy</p>
-
-      <ul class="item-list">
-        @for (item of items; track item.id) {
-          <li>
-            <mat-checkbox [checked]="item.purchased" (change)="togglePurchased(item)">
-              <span [class.purchased]="item.purchased">{{ item.name }}</span>
-            </mat-checkbox>
-            <button mat-button type="button" class="delete" (click)="remove(item)">Delete</button>
-          </li>
-        } @empty {
-          <li class="hint">Your shopping list is empty.</li>
+      <div class="summary">
+        <span class="hint">{{ remainingCount }} of {{ items.length }} items left to buy</span>
+        @if (items.length > remainingCount) {
+          <button mat-button type="button" (click)="clearPurchased()">Clear purchased</button>
         }
-      </ul>
+      </div>
+
+      @for (group of groups; track group.category) {
+        <h3 class="group-title">{{ group.category | uppercase }} ({{ group.items.length }})</h3>
+        <ul class="item-list">
+          @for (item of group.items; track item.id) {
+            <li>
+              <mat-checkbox [checked]="item.purchased" (change)="togglePurchased(item)">
+                <span [class.purchased]="item.purchased">{{ item.name }}</span>
+              </mat-checkbox>
+              <button mat-button type="button" class="delete" (click)="remove(item)">Delete</button>
+            </li>
+          }
+        </ul>
+      } @empty {
+        <p class="hint">
+          Your shopping list is empty. Plan some meals, then click <strong>Generate from meal plan</strong>.
+        </p>
+      }
     }
   </mat-card-content>
 </mat-card>

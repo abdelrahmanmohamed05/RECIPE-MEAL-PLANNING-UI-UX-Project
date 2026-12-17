@@ -1,4 +1,4 @@
-<h1>{{ recipeId ? 'Edit Recipe' : 'Add Recipe' }}</h1>
+<h1>{{ recipeId ? 'Edit Recipe' : 'Post a Recipe' }}</h1>
 
 <mat-card appearance="outlined" class="form-card">
   <mat-card-content>
@@ -6,14 +6,36 @@
       <mat-form-field class="full-width">
         <mat-label>Title</mat-label>
         <input matInput formControlName="title" />
-        <mat-error>Title is required</mat-error>
+        <mat-error>Title is required (max 80 characters)</mat-error>
       </mat-form-field>
 
-      <mat-form-field class="full-width">
-        <mat-label>Image URL</mat-label>
-        <input matInput formControlName="image" placeholder="https://..." />
-        <mat-error>Image URL is required</mat-error>
-      </mat-form-field>
+      <!-- Photo: upload a file or paste a link -->
+      <div class="photo-row">
+        @if (form.controls.image.value) {
+          <img class="photo-preview" appImageFallback [src]="form.controls.image.value" alt="Recipe photo" />
+        }
+        <div class="photo-inputs">
+          <label class="upload">
+            <span>Upload photo (max 1 MB)</span>
+            <input type="file" accept="image/*" (change)="onPhotoSelected($event)" [disabled]="form.disabled" />
+          </label>
+          @if (isUploadedPhoto) {
+            <p class="success">
+              Photo uploaded ✓
+              <button mat-button type="button" class="delete" (click)="clearPhoto()">Remove photo</button>
+            </p>
+          } @else {
+            <mat-form-field class="full-width">
+              <mat-label>...or paste an image URL</mat-label>
+              <input matInput formControlName="image" placeholder="https://..." />
+              <mat-error>A photo is required</mat-error>
+            </mat-form-field>
+          }
+          @if (photoError) {
+            <p class="error">{{ photoError }}</p>
+          }
+        </div>
+      </div>
 
       <div class="row">
         <mat-form-field>
@@ -27,25 +49,74 @@
         </mat-form-field>
 
         <mat-form-field>
+          <mat-label>Cuisine</mat-label>
+          <mat-select formControlName="cuisine">
+            @for (cuisine of cuisines; track cuisine) {
+              <mat-option [value]="cuisine">{{ cuisine }}</mat-option>
+            }
+          </mat-select>
+          <mat-error>Cuisine is required</mat-error>
+        </mat-form-field>
+
+        <mat-form-field>
           <mat-label>Cooking time (minutes)</mat-label>
           <input matInput type="number" min="1" formControlName="cookingTime" />
-          @if (form.controls.cookingTime.hasError('required')) {
-            <mat-error>Cooking time is required</mat-error>
-          } @else if (form.controls.cookingTime.hasError('min')) {
+          @if (form.controls.cookingTime.hasError('min')) {
             <mat-error>Must be at least 1 minute</mat-error>
+          } @else {
+            <mat-error>Cooking time is required</mat-error>
           }
         </mat-form-field>
       </div>
 
-      <mat-form-field class="full-width">
-        <mat-label>Ingredients (one per line)</mat-label>
-        <textarea matInput rows="5" formControlName="ingredients"></textarea>
-        <mat-error>Ingredients are required</mat-error>
-      </mat-form-field>
+      <h2>Nutrition facts (per serving)</h2>
+      <div class="row" formGroupName="nutrition">
+        @for (field of nutritionFields; track field.key) {
+          <mat-form-field>
+            <mat-label>{{ field.label }}</mat-label>
+            <input matInput type="number" min="0" [formControlName]="field.key" />
+            <mat-error>Required (0 or more)</mat-error>
+          </mat-form-field>
+        }
+      </div>
 
+      <h2>Ingredients</h2>
+      <div formArrayName="ingredients">
+        @for (group of ingredients.controls; track group; let i = $index) {
+          <div class="row ingredient-row" [formGroupName]="i">
+            <mat-form-field class="ingredient-name">
+              <mat-label>Ingredient {{ i + 1 }}</mat-label>
+              <input matInput formControlName="name" placeholder="e.g. 1 cup milk" />
+              <mat-error>Required</mat-error>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Shopping category</mat-label>
+              <mat-select formControlName="category">
+                @for (category of ingredientCategories; track category) {
+                  <mat-option [value]="category">{{ category }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <button
+              mat-button
+              type="button"
+              class="delete"
+              (click)="removeIngredient(i)"
+              [disabled]="ingredients.length === 1 || form.disabled"
+            >
+              Remove
+            </button>
+          </div>
+        }
+      </div>
+      <button mat-stroked-button type="button" (click)="addIngredient()" [disabled]="form.disabled">
+        + Add ingredient
+      </button>
+
+      <h2>Cooking steps</h2>
       <mat-form-field class="full-width">
         <mat-label>Steps (one per line)</mat-label>
-        <textarea matInput rows="5" formControlName="steps"></textarea>
+        <textarea matInput rows="6" formControlName="steps"></textarea>
         <mat-error>Steps are required</mat-error>
       </mat-form-field>
 
@@ -54,7 +125,9 @@
       }
 
       <div class="buttons">
-        <button mat-flat-button type="submit">{{ recipeId ? 'Save Changes' : 'Add Recipe' }}</button>
+        <button mat-flat-button type="submit" [disabled]="form.disabled">
+          {{ recipeId ? 'Save Changes' : 'Post Recipe' }}
+        </button>
         <button mat-button type="button" (click)="cancel()">Cancel</button>
       </div>
     </form>

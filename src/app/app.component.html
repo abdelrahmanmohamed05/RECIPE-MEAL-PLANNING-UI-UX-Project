@@ -6,6 +6,9 @@
     <a routerLink="/favorites" routerLinkActive="active">Favorites</a>
     <a routerLink="/meal-planner" routerLinkActive="active">Meal Planner</a>
     <a routerLink="/shopping-list" routerLinkActive="active">Shopping List</a>
+    @if (auth.currentUser; as user) {
+      <a [routerLink]="['/profile', user.id]" routerLinkActive="active">My Profile</a>
+    }
   </nav>
 
   <div class="user-area">

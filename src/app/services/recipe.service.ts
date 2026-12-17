@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
 import { Recipe } from '../models/recipe';
@@ -18,6 +18,12 @@ export class RecipeService {
     return this.http.get<Recipe>(`${this.url}/${id}`);
   }
 
+  // Recipes posted by one user (for the profile page)
+  getByUser(userId: number): Observable<Recipe[]> {
+    const params = new HttpParams().set('userId', userId);
+    return this.http.get<Recipe[]>(this.url, { params });
+  }
+
   create(recipe: Recipe): Observable<Recipe> {
     return this.http.post<Recipe>(this.url, recipe);
   }
@@ -26,7 +32,8 @@ export class RecipeService {
     return this.http.put<Recipe>(`${this.url}/${id}`, { ...recipe, id });
   }
 
-  // JSON Server also removes favorites and meal plans that point to this recipe (recipeId).
+  // JSON Server also removes favorites, meal plans, likes, comments and reviews
+  // that point to this recipe (recipeId).
   delete(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`);
   }

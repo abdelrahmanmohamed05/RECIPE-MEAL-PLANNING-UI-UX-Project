@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { forkJoin } from 'rxjs';
 import { DAYS, MEALS, MealPlan } from '../models/meal-plan';
 import { Recipe } from '../models/recipe';
@@ -6,7 +7,7 @@ import { AuthService } from '../services/auth.service';
 import { MealPlanService } from '../services/meal-plan.service';
 import { RecipeService } from '../services/recipe.service';
 
-// MEMBER 5 - Simple weekly meal planner: day + meal + recipe
+// MEMBER 5 - Weekly meal planner: pick a recipe for breakfast, lunch, dinner and snack of each day
 @Component({
   selector: 'app-meal-planner',
   standalone: false,
@@ -20,9 +21,11 @@ export class MealPlannerComponent implements OnInit {
   recipes: Recipe[] = [];
   plans: MealPlan[] = [];
 
-  selectedDay = DAYS[0];
-  selectedMeal = MEALS[0];
-  selectedRecipeId: number | null = null;
+  form = new FormGroup({
+    day: new FormControl(DAYS[0], { nonNullable: true, validators: [Validators.required] }),
+    meal: new FormControl(MEALS[0], { nonNullable: true, validators: [Validators.required] }),
+    recipeId: new FormControl<number | null>(null, [Validators.required]),
+  });
 
   loading = true;
   message = '';
@@ -56,38 +59,37 @@ export class MealPlannerComponent implements OnInit {
   }
 
   recipeTitle(recipeId: number): string {
-    const recipe = this.recipes.find((r) => r.id === recipeId);
-    return recipe ? recipe.title : 'Deleted recipe';
+    return this.recipes.find((r) => r.id === recipeId)?.title ?? 'Deleted recipe';
   }
 
   // Saves the selected recipe for the selected day and meal (replaces what was there).
   save(): void {
     this.message = '';
     this.errorMessage = '';
-    if (this.selectedRecipeId === null) {
-      this.errorMessage = 'Please choose a recipe.';
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
       return;
     }
 
-    const existing = this.getPlan(this.selectedDay, this.selectedMeal);
+    const { day, meal, recipeId } = this.form.getRawValue();
+    const existing = this.getPlan(day, meal);
     if (existing) {
-      const updated: MealPlan = { ...existing, recipeId: this.selectedRecipeId };
-      this.mealPlanService.update(updated).subscribe((saved) => {
+      this.mealPlanService.update({ ...existing, recipeId: recipeId! }).subscribe((saved) => {
         this.plans = this.plans.map((plan) => (plan.id === saved.id ? saved : plan));
         this.message = `Updated ${saved.day} ${saved.meal}.`;
       });
     } else {
-      const plan: MealPlan = {
-        userId: this.auth.userId,
-        day: this.selectedDay,
-        meal: this.selectedMeal,
-        recipeId: this.selectedRecipeId,
-      };
+      const plan: MealPlan = { userId: this.auth.userId, day, meal, recipeId: recipeId! };
       this.mealPlanService.add(plan).subscribe((saved) => {
         this.plans = [...this.plans, saved];
         this.message = `Saved ${saved.day} ${saved.meal}.`;
       });
     }
+  }
+
+  // Clicking an empty cell fills the form with that day and meal.
+  pick(day: string, meal: string): void {
+    this.form.patchValue({ day, meal });
   }
 
   remove(plan: MealPlan): void {

@@ -1,11 +1,15 @@
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 0 16px;
   align-items: baseline;
 }
 
-.search-field {
+.filters mat-form-field {
+  width: 170px;
+}
+
+.filters .search-field {
   flex: 1;
-  min-width: 220px;
+  min-width: 260px;
 }

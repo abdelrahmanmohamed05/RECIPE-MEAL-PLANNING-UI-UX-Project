@@ -17,4 +17,4 @@ export const DAYS: string[] = [
   'Sunday',
 ];
 
-export const MEALS: string[] = ['Breakfast', 'Lunch', 'Dinner'];
+export const MEALS: string[] = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];

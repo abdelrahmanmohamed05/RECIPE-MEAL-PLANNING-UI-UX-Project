@@ -5,6 +5,7 @@ import { LoginComponent } from './auth/login/login.component';
 import { RegisterComponent } from './auth/register/register.component';
 import { FavoritesComponent } from './favorites/favorites.component';
 import { MealPlannerComponent } from './meal-planner/meal-planner.component';
+import { ProfileComponent } from './profile/profile.component';
 import { HomeComponent } from './recipes/home/home.component';
 import { RecipeDetailsComponent } from './recipes/recipe-details/recipe-details.component';
 import { RecipeFormComponent } from './recipes/recipe-form/recipe-form.component';
@@ -19,6 +20,7 @@ const routes: Routes = [
   { path: 'recipes/new', component: RecipeFormComponent, canActivate: [authGuard] },
   { path: 'recipes/:id', component: RecipeDetailsComponent },
   { path: 'recipes/:id/edit', component: RecipeFormComponent, canActivate: [authGuard] },
+  { path: 'profile/:id', component: ProfileComponent },
   { path: 'favorites', component: FavoritesComponent, canActivate: [authGuard] },
   { path: 'meal-planner', component: MealPlannerComponent, canActivate: [authGuard] },
   { path: 'shopping-list', component: ShoppingListComponent, canActivate: [authGuard] },

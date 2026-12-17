@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
-import { Recipe } from '../../models/recipe';
+import { Recipe, RecipeStats } from '../../models/recipe';
 
-// MEMBER 2 - Recipe card (image, title, category, cooking time, link to details).
+// MEMBER 2 - Recipe card (image, title, author, category, cuisine, cooking time, rating, likes).
 // Extra buttons can be passed inside the tag, e.g. the Remove button on the Favorites page.
 @Component({
   selector: 'app-recipe-card',
@@ -12,8 +12,6 @@ import { Recipe } from '../../models/recipe';
 })
 export class RecipeCardComponent {
   @Input({ required: true }) recipe!: Recipe;
-
-  onImageError(event: Event): void {
-    (event.target as HTMLImageElement).src = 'placeholder.svg';
-  }
+  @Input() authorName = '';
+  @Input() stats: RecipeStats | null = null; // rating + likes, only on the Home page
 }
