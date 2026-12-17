@@ -1,0 +1,79 @@
+<h1>Weekly Meal Planner</h1>
+
+@if (loading) {
+  <p>Loading planner...</p>
+} @else {
+  <mat-card appearance="outlined">
+    <mat-card-content>
+      <div class="planner-form">
+        <mat-form-field>
+          <mat-label>Day</mat-label>
+          <mat-select [(ngModel)]="selectedDay">
+            @for (day of days; track day) {
+              <mat-option [value]="day">{{ day }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Meal</mat-label>
+          <mat-select [(ngModel)]="selectedMeal">
+            @for (meal of meals; track meal) {
+              <mat-option [value]="meal">{{ meal }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field class="recipe-select">
+          <mat-label>Recipe</mat-label>
+          <mat-select [(ngModel)]="selectedRecipeId">
+            @for (recipe of recipes; track recipe.id) {
+              <mat-option [value]="recipe.id">{{ recipe.title }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-flat-button type="button" (click)="save()">Save</button>
+      </div>
+
+      @if (message) {
+        <p class="success">{{ message }}</p>
+      }
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+    </mat-card-content>
+  </mat-card>
+
+  <div class="table-wrapper">
+    <table class="planner-table">
+      <thead>
+        <tr>
+          <th>Day</th>
+          @for (meal of meals; track meal) {
+            <th>{{ meal }}</th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (day of days; track day) {
+          <tr>
+            <th>{{ day }}</th>
+            @for (meal of meals; track meal) {
+              <td>
+                @if (getPlan(day, meal); as plan) {
+                  <div class="cell">
+                    <a [routerLink]="['/recipes', plan.recipeId]">{{ recipeTitle(plan.recipeId) }}</a>
+                    <button type="button" class="remove" title="Remove" (click)="remove(plan)">&times;</button>
+                  </div>
+                } @else {
+                  <span class="empty">-</span>
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

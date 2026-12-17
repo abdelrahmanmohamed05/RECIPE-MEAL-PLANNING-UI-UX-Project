@@ -1,0 +1,59 @@
+<a mat-button routerLink="/home">&larr; Back to recipes</a>
+
+@if (loading) {
+  <p>Loading recipe...</p>
+} @else if (!recipe) {
+  <p class="error">{{ errorMessage }}</p>
+} @else {
+  <div class="details-top">
+    <img class="details-image" [src]="recipe.image" [alt]="recipe.title" (error)="onImageError($event)" />
+
+    <div>
+      <h1>{{ recipe.title }}</h1>
+      <p class="meta">
+        <span class="badge">{{ recipe.category }}</span>
+        <span>Cooking time: {{ recipe.cookingTime }} min</span>
+      </p>
+
+      @if (auth.isLoggedIn()) {
+        <div class="actions">
+          <button mat-stroked-button type="button" (click)="toggleFavorite()">
+            {{ favorite ? '★ Remove from Favorites' : '☆ Add to Favorites' }}
+          </button>
+          <a mat-stroked-button [routerLink]="['/recipes', recipe.id, 'edit']">Edit</a>
+          <button mat-flat-button type="button" class="danger-button" (click)="deleteRecipe()">Delete</button>
+        </div>
+      } @else {
+        <p class="hint"><a routerLink="/login">Log in</a> to add this recipe to favorites or edit it.</p>
+      }
+
+      @if (errorMessage) {
+        <p class="error">{{ errorMessage }}</p>
+      }
+    </div>
+  </div>
+
+  <div class="details-columns">
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <h2>Ingredients</h2>
+        <ul>
+          @for (ingredient of recipe.ingredients; track $index) {
+            <li>{{ ingredient }}</li>
+          }
+        </ul>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card appearance="outlined">
+      <mat-card-content>
+        <h2>Preparation Steps</h2>
+        <ol>
+          @for (step of recipe.steps; track $index) {
+            <li>{{ step }}</li>
+          }
+        </ol>
+      </mat-card-content>
+    </mat-card>
+  </div>
+}

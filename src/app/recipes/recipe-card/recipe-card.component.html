@@ -1,0 +1,14 @@
+<mat-card appearance="outlined" class="recipe-card">
+  <img mat-card-image class="recipe-image" [src]="recipe.image" [alt]="recipe.title" (error)="onImageError($event)" />
+  <mat-card-content>
+    <h3 class="recipe-title">{{ recipe.title }}</h3>
+    <p class="meta">
+      <span class="badge">{{ recipe.category }}</span>
+      <span>{{ recipe.cookingTime }} min</span>
+    </p>
+  </mat-card-content>
+  <mat-card-actions>
+    <a mat-stroked-button [routerLink]="['/recipes', recipe.id]">View Details</a>
+    <ng-content></ng-content>
+  </mat-card-actions>
+</mat-card>

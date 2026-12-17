@@ -1,0 +1,41 @@
+<div class="page-header">
+  <h1>Recipes</h1>
+  @if (auth.isLoggedIn()) {
+    <a mat-flat-button routerLink="/recipes/new">+ Add Recipe</a>
+  }
+</div>
+
+<div class="filters">
+  <mat-form-field class="search-field">
+    <mat-label>Search by title</mat-label>
+    <input matInput [(ngModel)]="searchText" placeholder="e.g. pizza" />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="selectedCategory">
+      <mat-option value="">All categories</mat-option>
+      @for (category of categories; track category) {
+        <mat-option [value]="category">{{ category }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  @if (searchText || selectedCategory) {
+    <button mat-button type="button" (click)="clearFilters()">Clear</button>
+  }
+</div>
+
+@if (loading) {
+  <p>Loading recipes...</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else {
+  <div class="card-grid">
+    @for (recipe of filteredRecipes; track recipe.id) {
+      <app-recipe-card [recipe]="recipe" />
+    } @empty {
+      <p>No recipes match your search.</p>
+    }
+  </div>
+}

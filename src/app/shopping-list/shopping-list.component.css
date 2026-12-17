@@ -1,0 +1,36 @@
+.shopping-card {
+  max-width: 600px;
+}
+
+.add-form {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.item-field {
+  flex: 1;
+}
+
+.item-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.item-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
+  padding: 4px 0;
+}
+
+.purchased {
+  text-decoration: line-through;
+  color: var(--mat-sys-outline);
+}
+
+.delete {
+  color: #c62828;
+}

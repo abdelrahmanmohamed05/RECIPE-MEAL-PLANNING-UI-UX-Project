@@ -1,0 +1,219 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "demo",
+      "email": "demo@example.com",
+      "password": "demo123"
+    }
+  ],
+  "recipes": [
+    {
+      "id": 1,
+      "title": "Fluffy Pancakes",
+      "image": "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600",
+      "category": "Breakfast",
+      "cookingTime": 20,
+      "ingredients": [
+        "1 cup flour",
+        "1 cup milk",
+        "1 egg",
+        "2 tbsp sugar",
+        "2 tsp baking powder",
+        "1 pinch salt",
+        "2 tbsp melted butter"
+      ],
+      "steps": [
+        "Mix flour, sugar, baking powder and salt in a bowl.",
+        "Whisk the milk, egg and melted butter in another bowl.",
+        "Pour the wet ingredients into the dry ingredients and stir until just combined.",
+        "Heat a lightly oiled pan over medium heat.",
+        "Pour a ladle of batter and cook until bubbles appear, then flip.",
+        "Serve warm with honey or fruit."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Avocado Toast with Egg",
+      "image": "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600",
+      "category": "Breakfast",
+      "cookingTime": 10,
+      "ingredients": [
+        "2 slices bread",
+        "1 ripe avocado",
+        "2 eggs",
+        "Salt and pepper",
+        "1 tsp lemon juice"
+      ],
+      "steps": [
+        "Toast the bread slices.",
+        "Mash the avocado with lemon juice, salt and pepper.",
+        "Fry or poach the eggs.",
+        "Spread the avocado on the toast and top with the eggs."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Veggie Pizza",
+      "image": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600",
+      "category": "Main Dish",
+      "cookingTime": 35,
+      "ingredients": [
+        "1 pizza dough",
+        "1/2 cup tomato sauce",
+        "200 g mozzarella",
+        "1 bell pepper, sliced",
+        "1/2 red onion, sliced",
+        "Fresh herbs"
+      ],
+      "steps": [
+        "Preheat the oven to 250°C.",
+        "Roll out the dough on a floured surface.",
+        "Spread the tomato sauce and add the mozzarella.",
+        "Add the pepper and onion slices.",
+        "Bake for 10-12 minutes until the crust is golden.",
+        "Top with fresh herbs and serve."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Grilled Chicken Skewers",
+      "image": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600",
+      "category": "Main Dish",
+      "cookingTime": 40,
+      "ingredients": [
+        "500 g chicken breast, cubed",
+        "2 tbsp olive oil",
+        "2 cloves garlic, minced",
+        "1 tsp paprika",
+        "1 lemon",
+        "Salt and pepper"
+      ],
+      "steps": [
+        "Mix olive oil, garlic, paprika, lemon juice, salt and pepper.",
+        "Marinate the chicken for at least 20 minutes.",
+        "Thread the chicken onto skewers.",
+        "Grill for 10-12 minutes, turning often, until cooked through."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Penne Bolognese",
+      "image": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=600",
+      "category": "Main Dish",
+      "cookingTime": 45,
+      "ingredients": [
+        "300 g penne pasta",
+        "400 g minced beef",
+        "1 onion, chopped",
+        "2 cloves garlic",
+        "400 g canned tomatoes",
+        "Salt, pepper and oregano"
+      ],
+      "steps": [
+        "Cook the penne in salted boiling water.",
+        "Fry the onion and garlic until soft.",
+        "Add the minced beef and cook until browned.",
+        "Add the tomatoes and spices and simmer for 20 minutes.",
+        "Mix the sauce with the penne and serve."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Healthy Veggie Bowl",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600",
+      "category": "Salad",
+      "cookingTime": 15,
+      "ingredients": [
+        "1 cup cooked chickpeas",
+        "1 avocado",
+        "1 cup cherry tomatoes",
+        "1 cup red cabbage, shredded",
+        "Lettuce leaves",
+        "2 tbsp olive oil and lemon juice"
+      ],
+      "steps": [
+        "Wash and cut the vegetables.",
+        "Slice the avocado and halve the tomatoes.",
+        "Arrange everything in a bowl with the chickpeas.",
+        "Drizzle with olive oil and lemon juice, then season to taste."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Creamy Tomato Soup",
+      "image": "https://images.unsplash.com/photo-1547592166-23ac45744acd?w=600",
+      "category": "Soup",
+      "cookingTime": 30,
+      "ingredients": [
+        "6 ripe tomatoes",
+        "1 carrot",
+        "1 onion",
+        "2 cloves garlic",
+        "500 ml vegetable stock",
+        "2 tbsp cream",
+        "Salt and pepper"
+      ],
+      "steps": [
+        "Chop the tomatoes, carrot, onion and garlic.",
+        "Cook the onion and garlic in a little oil for 3 minutes.",
+        "Add the tomatoes, carrot and stock.",
+        "Simmer for 20 minutes, then blend until smooth and stir in the cream.",
+        "Season and serve hot."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Chocolate Cake",
+      "image": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600",
+      "category": "Dessert",
+      "cookingTime": 60,
+      "ingredients": [
+        "2 cups flour",
+        "1 1/2 cups sugar",
+        "3/4 cup cocoa powder",
+        "2 eggs",
+        "1 cup milk",
+        "1/2 cup oil",
+        "2 tsp baking powder"
+      ],
+      "steps": [
+        "Preheat the oven to 180°C and grease a cake pan.",
+        "Mix the dry ingredients in a large bowl.",
+        "Add the eggs, milk and oil and mix until smooth.",
+        "Pour into the pan and bake for 35 minutes.",
+        "Let it cool before serving."
+      ]
+    }
+  ],
+  "favorites": [
+    {
+      "id": 1,
+      "userId": 1,
+      "recipeId": 3
+    }
+  ],
+  "mealPlans": [
+    {
+      "id": 1,
+      "userId": 1,
+      "day": "Monday",
+      "meal": "Breakfast",
+      "recipeId": 1
+    }
+  ],
+  "shoppingItems": [
+    {
+      "id": 1,
+      "userId": 1,
+      "name": "Eggs",
+      "purchased": false
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "name": "Milk",
+      "purchased": true
+    }
+  ]
+}

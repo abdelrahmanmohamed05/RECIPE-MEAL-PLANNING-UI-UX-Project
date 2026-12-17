@@ -1,0 +1,17 @@
+<h1>My Favorites</h1>
+
+@if (loading) {
+  <p>Loading favorites...</p>
+} @else if (errorMessage) {
+  <p class="error">{{ errorMessage }}</p>
+} @else {
+  <div class="card-grid">
+    @for (row of rows; track row.favorite.id) {
+      <app-recipe-card [recipe]="row.recipe">
+        <button mat-button type="button" (click)="remove(row)">Remove</button>
+      </app-recipe-card>
+    } @empty {
+      <p>No favorites yet. Open a recipe and click <strong>Add to Favorites</strong>.</p>
+    }
+  </div>
+}

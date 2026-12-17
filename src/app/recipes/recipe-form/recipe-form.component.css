@@ -1,0 +1,19 @@
+.form-card {
+  max-width: 700px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.row mat-form-field {
+  flex: 1;
+  min-width: 200px;
+}
+
+.buttons {
+  display: flex;
+  gap: 8px;
+}
